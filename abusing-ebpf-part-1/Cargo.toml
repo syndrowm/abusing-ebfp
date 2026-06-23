@@ -1,0 +1,28 @@
+[workspace]
+resolver = "2"
+members = [
+    "execve-counter",
+    "execve-counter-ebpf",
+]
+default-members = ["execve-counter"]
+
+[workspace.dependencies]
+aya = { version = "0.13", default-features = false }
+aya-build = { version = "0.1", default-features = false }
+aya-ebpf = { version = "0.1", default-features = false }
+anyhow = "1"
+cargo_metadata = "0.23"
+env_logger = "0.11"
+libc = "0.2"
+log = "0.4"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "time"] }
+
+[profile.dev]
+opt-level = 3
+overflow-checks = false
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
+panic = "abort"
